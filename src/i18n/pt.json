@@ -1,0 +1,215 @@
+{
+  "nav": {
+    "label": "Navegação principal",
+    "open": "Menu",
+    "skip": "Ir para o conteúdo",
+    "home": "Página inicial",
+    "schedule": "Programação",
+    "speak": "Palestrar",
+    "sponsor": "Patrocínio",
+    "materials": "Materiais e QR codes",
+    "faq": "Dúvidas",
+    "conduct": "Código de Conduta",
+    "tickets": "Ingressos",
+    "switch": "English"
+  },
+  "home": {
+    "metaTitle": "AWS Student Community Day Belém, 13 de fevereiro de 2027",
+    "metaDescription": "Um dia inteiro de palestras sobre computação em nuvem na Faci Wyden, em Belém, organizado pelos AWS Student Builder Groups da UEPA, do IFPA, da UFPA e da UNAMA.",
+    "definition": "O AWS Student Community Day Belém é um dia de palestras sobre computação em nuvem, organizado pelos AWS Student Builder Groups da UEPA, do IFPA, da UFPA e da UNAMA, com apoio da Amazon Web Services.",
+    "title": "Um dia inteiro de nuvem em Belém",
+    "lead": "Palestras técnicas, keynote e painel sobre carreira, organizados pelos AWS Student Builder Groups da UEPA, do IFPA, da UFPA e da UNAMA. Aberto a estudantes de qualquer instituição e a profissionais da área.",
+    "buy": "Garantir ingresso",
+    "speakCta": "Enviar palestra",
+    "logoAlt": "Grade de 25 quadrados coloridos, a marca dos AWS Student Builder Groups",
+    "factsTitle": "O evento em números",
+    "facts": {
+      "dateLabel": "{weekday}, {date}",
+      "timeLabel": "das {start} às {end}",
+      "capacity": "vagas no auditório",
+      "organizers": "grupos organizando"
+    },
+    "ticketsTitle": "Ingressos",
+    "ticketsOpen": "As vendas abrem em {date}, na Abicora, com lote early bird.",
+    "ticketsOnSale": "As vendas estão abertas na Abicora.",
+    "ticketsText": "Tem ingresso inteiro e solidário. Valores, lotes e regras ficam na página da Abicora.",
+    "ticketsRules": "Reembolso em até {days} dias depois da compra e transferência de titularidade até {date}.",
+    "ticketsLink": "Ver ingressos na Abicora",
+    "dayTitle": "Como vai ser o dia",
+    "day": [
+      {
+        "title": "Palestras técnicas",
+        "text": "Trilha única com palestras de 40 minutos e 10 de perguntas, com demonstrações e casos reais."
+      },
+      {
+        "title": "Keynote e painel",
+        "text": "Abertura com keynote e um painel sobre carreira e comunidade."
+      },
+      {
+        "title": "Acessibilidade",
+        "text": "Estamos organizando intérpretes de Libras e legendas. Precisa de algum recurso? Escreva para a organização."
+      },
+      {
+        "title": "Comunidade",
+        "text": "Estudantes, profissionais e líderes de comunidade da região no mesmo lugar."
+      }
+    ],
+    "placeTitle": "Onde fica",
+    "placeMap": "Abrir no mapa",
+    "organizersTitle": "Quem organiza",
+    "organizersText": "Quatro AWS Student Builder Groups de Belém e região, com apoio da Amazon Web Services.",
+    "organizersMeetup": "Grupo no Meetup",
+    "sponsorTitle": "Sua empresa no evento",
+    "sponsorText": "Apoie um dia de nuvem feito por estudantes e fale com quem está começando na área.",
+    "sponsorLink": "Ver como patrocinar",
+    "speakTitle": "Quer palestrar?",
+    "speakText": "A chamada fica aberta até {date}. Quem nunca palestrou também pode enviar.",
+    "speakLink": "Como enviar",
+    "faqTitle": "Dúvidas comuns",
+    "faqLink": "Ver todas as dúvidas"
+  },
+  "schedule": {
+    "metaTitle": "Programação do AWS Student Community Day Belém",
+    "metaDescription": "Horários, palestras e palestrantes do AWS Student Community Day Belém, em 13 de fevereiro de 2027, na Faci Wyden, em Belém.",
+    "title": "Programação",
+    "intro": "Trilha única no auditório, das {start} às {end}.",
+    "pending": "A grade sai até {date}, quando termina a avaliação da chamada de palestras.",
+    "pendingCall": "Ver a chamada de palestras",
+    "time": "{start} às {end}",
+    "kinds": {
+      "checkin": "Check-in",
+      "keynote": "Keynote",
+      "talk": "Palestra",
+      "panel": "Painel",
+      "break": "Intervalo",
+      "closing": "Encerramento"
+    }
+  },
+  "speak": {
+    "metaTitle": "Chamada de palestras do AWS Student Community Day Belém",
+    "metaDescription": "Envie uma palestra técnica sobre computação em nuvem para o AWS Student Community Day Belém. Formato, temas, o que pedimos e os prazos da chamada.",
+    "title": "Palestre no evento",
+    "intro": "Estamos buscando palestras técnicas sobre computação em nuvem, com demonstrações e casos reais. Estudantes, profissionais, professores e membros da comunidade AWS podem enviar, e quem nunca palestrou também é bem-vindo.",
+    "submit": "Enviar pela Abicora",
+    "deadline": "Envios até {date}, às 23:59.",
+    "closed": "A chamada terminou em {date}. A grade está na programação.",
+    "formatTitle": "Formato",
+    "formatText": "Palestras de 40 minutos com 10 minutos de perguntas, uma proposta por pessoa. A Abicora pede bio e foto.",
+    "topicsTitle": "Temas",
+    "topics": [
+      "IA generativa e machine learning",
+      "Segurança e DevSecOps",
+      "Serverless e arquitetura",
+      "DevOps, containers e infraestrutura como código",
+      "Dados e analytics",
+      "Carreira e comunidade"
+    ],
+    "abstractTitle": "No resumo, conte pra gente",
+    "abstract": [
+      "Seu tema principal e se a palestra tem demonstração ao vivo",
+      "O que o público vai saber fazer depois da sua palestra",
+      "Sua instituição ou empresa e o link do LinkedIn ou de outro perfil",
+      "Se já palestrou antes, um link para vídeo, slides ou evento",
+      "Se precisa de algo além de projetor, HDMI e microfone, ou de algum recurso de acessibilidade"
+    ],
+    "agreeTitle": "Ao enviar, você confirma que",
+    "agree": [
+      "Está disponível no dia do evento, em Belém, e entende que a organização não cobre viagem nem hospedagem",
+      "Concorda com o Código de Conduta da AWS",
+      "Autoriza o uso da sua imagem em fotos e vídeos do evento e a publicação dos seus slides",
+      "Autoriza o uso dos seus dados para avaliar a proposta e falar sobre o evento, sem compartilhamento fora da organização"
+    ],
+    "codeOfConduct": "Ler o Código de Conduta da AWS",
+    "reviewTitle": "Como avaliamos",
+    "review": "Cada proposta é lida por mais de uma pessoa, que olha conteúdo técnico, clareza do título e do resumo, relevância para a região e o equilíbrio da grade.",
+    "datesTitle": "Prazos",
+    "dates": [
+      {
+        "title": "{date}",
+        "text": "Fim do envio, às 23:59."
+      },
+      {
+        "title": "{date}",
+        "text": "Resposta para todas as pessoas que enviaram proposta."
+      },
+      {
+        "title": "{date}",
+        "text": "Quem for aprovado confirma presença e envia o CPF, como pede a chamada de palestras."
+      },
+      {
+        "title": "{date}",
+        "text": "Slides entregues e call de alinhamento de 30 minutos com a organização."
+      }
+    ]
+  },
+  "sponsor": {
+    "metaTitle": "Patrocine o AWS Student Community Day Belém",
+    "metaDescription": "Como apoiar o AWS Student Community Day Belém, encontro de estudantes e profissionais de computação em nuvem na Faci Wyden, em 13 de fevereiro de 2027.",
+    "title": "Patrocine",
+    "intro": "Um dia com estudantes e profissionais de nuvem de quatro instituições de Belém e região. O patrocínio ajuda a cobrir os custos do evento.",
+    "contactTitle": "Fale com a organização",
+    "contactText": "Escreva para {email} e mandamos o guia com as cotas e o que cada uma inclui.",
+    "contactLink": "Pedir o guia de patrocínio",
+    "sponsorsTitle": "Quem apoia",
+    "none": "Os patrocinadores aparecem aqui assim que forem confirmados.",
+    "tiers": {
+      "ouro": "Ouro",
+      "prata": "Prata",
+      "apoio": "Apoio"
+    }
+  },
+  "materials": {
+    "metaTitle": "Materiais e QR codes do AWS Student Community Day Belém",
+    "metaDescription": "Links e QR codes para abrir no telão e no celular durante o evento: ingressos, pesquisa oficial da AWS, Builder Center, Meetup e Código de Conduta.",
+    "title": "Materiais e QR codes",
+    "intro": "Aponte a câmera do celular ou toque no nome. Esta página também vai no telão durante o evento.",
+    "qrAlt": "QR code para {name}",
+    "items": {
+      "tickets": {
+        "name": "Ingressos",
+        "text": "Compra, lotes e transferência na Abicora."
+      },
+      "call": {
+        "name": "Chamada de palestras",
+        "text": "Envie sua proposta pela Abicora."
+      },
+      "meetup": {
+        "name": "Evento no Meetup",
+        "text": "Página do evento no Meetup do AWS SBG UEPA."
+      },
+      "builderCenter": {
+        "name": "AWS Builder Center",
+        "text": "Crie sua conta gratuita na comunidade oficial da AWS. Ajudamos no check-in."
+      },
+      "survey": {
+        "name": "Pesquisa da AWS",
+        "text": "Pesquisa oficial dos Student Community Days. Responda no fim do dia, leva poucos minutos."
+      },
+      "awsCodeOfConduct": {
+        "name": "Código de Conduta da AWS",
+        "text": "Vale para participantes, palestrantes, patrocinadores e organização."
+      }
+    }
+  },
+  "faq": {
+    "metaTitle": "Dúvidas sobre o AWS Student Community Day Belém",
+    "metaDescription": "Quem pode ir, ingressos, reembolso, acessibilidade e como palestrar ou patrocinar o AWS Student Community Day Belém.",
+    "title": "Dúvidas",
+    "intro": "Não achou a resposta? Escreva para {email}."
+  },
+  "footer": {
+    "pages": "Páginas",
+    "event": "Evento",
+    "contact": "Contato",
+    "disclaimer": "Evento organizado por estudantes dos AWS Student Builder Groups da UEPA, do IFPA, da UFPA e da UNAMA, com apoio da Amazon Web Services. Este site não representa a Amazon Web Services nem as instituições.",
+    "license": "Código sob licença MIT e textos sob CC BY 4.0. Logos e fotos não estão incluídos.",
+    "trademark": "AWS e o logo AWS são marcas da Amazon.com, Inc. ou de suas afiliadas."
+  },
+  "prose": {
+    "updated": "Atualizado em {date}"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "text": "O endereço pode ter mudado. Estes caminhos funcionam:"
+  }
+}

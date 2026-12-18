@@ -1,0 +1,49 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "npm run preview -- --ignore-lock --port 4332",
+      "startServerReadyPattern": "localhost",
+      "numberOfRuns": 3,
+      "url": [
+        "http://localhost:4332/",
+        "http://localhost:4332/en",
+        "http://localhost:4332/programacao",
+        "http://localhost:4332/palestrar",
+        "http://localhost:4332/materiais"
+      ]
+    },
+    "assert": {
+      "aggregationMethod": "median-run",
+      "assertions": {
+        "categories:performance": [
+          "error",
+          {
+            "minScore": 0.9
+          }
+        ],
+        "categories:accessibility": [
+          "error",
+          {
+            "minScore": 0.95
+          }
+        ],
+        "categories:best-practices": [
+          "error",
+          {
+            "minScore": 0.95
+          }
+        ],
+        "categories:seo": [
+          "error",
+          {
+            "minScore": 0.95
+          }
+        ]
+      }
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": ".lighthouseci"
+    }
+  }
+}

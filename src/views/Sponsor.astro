@@ -1,0 +1,69 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+import { fill, useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { ROUTES } from '../i18n/routes.ts';
+import Base from '../layouts/Base.astro';
+import { SPONSOR_TIERS, sponsors } from '../lib/program.ts';
+import { site } from '../lib/site.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTexts(locale).sponsor;
+const logos = import.meta.glob<{ default: ImageMetadata }>('../assets/sponsors/*', { eager: true });
+const logoOf = (file: string) => logos[`../assets/sponsors/${file}`]?.default;
+const subject = encodeURIComponent(site.name);
+---
+
+<Base
+  locale={locale}
+  paths={ROUTES.sponsor}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  crumbs={[{ name: t.title, path: ROUTES.sponsor[locale] }]}
+>
+  <PageHeader title={t.title} intro={t.intro} seed="sponsor" color="blue" />
+  <div class="frame pad pad-y grid gap-14">
+    <section class="max-w-[68ch]">
+      <h2 class="text-title">{t.contactTitle}</h2>
+      <p class="mt-4 text-lg text-soft">{fill(t.contactText, { email: site.email })}</p>
+      <a href={`mailto:${site.email}?subject=${subject}`} class="button button-solid mt-8">{t.contactLink}</a>
+    </section>
+
+    <section>
+      <h2 class="text-title">{t.sponsorsTitle}</h2>
+      {
+        sponsors.length === 0 ? (
+          <p class="mt-4 text-lg text-soft">{t.none}</p>
+        ) : (
+          SPONSOR_TIERS.filter((tier) => sponsors.some((s) => s.tier === tier)).map((tier) => (
+            <div class="mt-8">
+              <h3 class="text-heading">{t.tiers[tier]}</h3>
+              <ul class="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+                {sponsors
+                  .filter((s) => s.tier === tier)
+                  .map((s) => {
+                    const logo = logoOf(s.logo);
+                    return (
+                      <li class="-mt-px -ml-px border border-line bg-white p-6">
+                        <a href={s.url} class="block">
+                          {logo ? (
+                            <img src={logo.src} alt={s.name} width={logo.width} height={logo.height} class="h-16 w-full object-contain" />
+                          ) : (
+                            <span class="font-mono text-black">{s.name}</span>
+                          )}
+                        </a>
+                      </li>
+                    );
+                  })}
+              </ul>
+            </div>
+          ))
+        )
+      }
+    </section>
+  </div>
+</Base>

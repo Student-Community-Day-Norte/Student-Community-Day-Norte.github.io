@@ -1,0 +1,93 @@
+---
+import weave from '../assets/brand/weave.svg?url';
+import { useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { ROUTES, type RouteKey } from '../i18n/routes.ts';
+import { formatDate, formatTime } from '../lib/format.ts';
+import { site } from '../lib/site.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { nav, footer, home } = useTexts(locale);
+const { start, end, venue } = site.event;
+const pages = [
+  'home',
+  'schedule',
+  'speak',
+  'sponsor',
+  'materials',
+  'faq',
+  'conduct',
+] as const satisfies RouteKey[];
+const event = [
+  [nav.tickets, site.links.tickets],
+  ['Meetup', site.links.meetup],
+  ['AWS Builder Center', site.links.builderCenter],
+] as const;
+---
+
+<footer class="border-t border-line">
+  <div class="frame grid lg:grid-cols-[20rem_1fr]">
+    <img
+      src={weave}
+      alt={home.logoAlt}
+      width="720"
+      height="720"
+      loading="lazy"
+      class="aspect-square w-full max-w-80 lg:max-w-none"
+    />
+    <div class="pad grid content-between gap-10 py-10 lg:border-l lg:border-line">
+      <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+        <div class="col-span-2 sm:col-span-1">
+          <h2 class="mb-3">{footer.pages}</h2>
+          <ul class="columns-2 gap-6 text-[0.9375rem] sm:columns-1 xl:columns-2">
+            {
+              pages.map((key) => (
+                <li class="break-inside-avoid">
+                  <a href={ROUTES[key][locale]} class="inline-block py-1 text-soft hover:text-white hover:underline">
+                    {nav[key]}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <h2 class="mb-3">{footer.event}</h2>
+          <ul class="text-[0.9375rem]">
+            {
+              event.map(([name, url]) => (
+                <li>
+                  <a href={url} class="inline-block py-1 text-soft hover:text-white hover:underline">
+                    {name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <h2 class="mb-3">{footer.contact}</h2>
+          <address class="text-[0.9375rem] text-soft not-italic">
+            <a href={`mailto:${site.email}`} class="inline-block py-1 break-all hover:text-white hover:underline">
+              {site.email}
+            </a>
+            <p class="mt-2">
+              {formatDate(start, locale)}, {formatTime(start, locale)}–{formatTime(end, locale)}<br />
+              {venue.name}<br />
+              {venue.street}<br />
+              {venue.city}, {venue.region}
+            </p>
+          </address>
+        </div>
+      </div>
+      <div class="grid max-w-[75ch] gap-2 text-sm text-soft">
+        <p>{footer.disclaimer}</p>
+        <p>{footer.license} {footer.trademark}</p>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,214 @@
+---
+import {
+  Award,
+  CalendarDays,
+  Clock,
+  HandHeart,
+  Mic,
+  Presentation,
+  Ticket,
+  Users,
+  UsersRound,
+} from '@lucide/astro';
+import weave from '../assets/brand/weave.svg?raw';
+import FactTiles from '../components/FactTiles.astro';
+import Faq from '../components/Faq.astro';
+import HashLinkRedirect from '../components/HashLinkRedirect.astro';
+import Mosaic from '../components/Mosaic.astro';
+import { fill, useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { ROUTES } from '../i18n/routes.ts';
+import Base from '../layouts/Base.astro';
+import { EVENT_COLOR } from '../lib/catalog.ts';
+import {
+  formatDate,
+  formatNumber,
+  formatPlainDate,
+  formatShortDate,
+  formatTime,
+  formatWeekday,
+} from '../lib/format.ts';
+import { ogImagePath } from '../lib/og.ts';
+import { eventSchema } from '../lib/schema.ts';
+import { mapUrl, site } from '../lib/site.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTexts(locale).home;
+const { start, end, capacity, venue } = site.event;
+const { salesOpen, transferUntil, refundDays } = site.tickets;
+const now = new Date();
+const isOnSale = salesOpen <= now;
+const isCallOpen = site.call.closes > now;
+const origin = Astro.site as URL;
+const facts = [
+  {
+    value: formatShortDate(start, locale),
+    label: fill(t.facts.dateLabel, {
+      weekday: formatWeekday(start, locale),
+      date: formatDate(start, locale),
+    }),
+    icon: CalendarDays,
+  },
+  {
+    value: `${formatTime(start, locale)}–${formatTime(end, locale)}`,
+    label: fill(t.facts.timeLabel, {
+      start: formatTime(start, locale),
+      end: formatTime(end, locale),
+    }),
+    icon: Clock,
+  },
+  { value: formatNumber(capacity, locale), label: t.facts.capacity, icon: Users },
+  { value: formatNumber(site.organizers.length, locale), label: t.facts.organizers, icon: Award },
+];
+const dayIcons = [Presentation, Mic, HandHeart, UsersRound];
+const graph = [
+  eventSchema(origin, t.metaDescription, new URL(ogImagePath(ROUTES.home[locale]), origin).href),
+];
+---
+
+<Base locale={locale} paths={ROUTES.home} title={t.metaTitle} description={t.metaDescription} graph={graph}>
+  <section class="border-b border-line">
+    <div class="frame grid lg:grid-cols-[1fr_26rem]">
+      <div class="pad flex flex-col justify-center py-14 lg:py-20">
+        <p class="font-mono text-lg">
+          <span class="bg-pink px-2 text-black">{site.name}</span>
+        </p>
+        <h1 class="text-display mt-6 max-w-[16ch]">{t.title}</h1>
+        <p class="mt-6 max-w-[52ch] text-lg text-soft">{t.lead}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={site.links.tickets} class="button button-solid">{t.buy}</a>
+          {isCallOpen && <a href={ROUTES.speak[locale]} class="button button-line">{t.speakCta}</a>}
+        </div>
+      </div>
+      <div class="relative hidden lg:block lg:border-l lg:border-line">
+        <div role="img" aria-label={t.logoAlt} class="weave aspect-square" set:html={weave} />
+        <Mosaic seed="hero" color={EVENT_COLOR} columns={5} rows={2} density={0.6} class="w-full" />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line">
+    <div class="frame">
+      <h2 class="sr-only">{t.factsTitle}</h2>
+      <FactTiles facts={facts} />
+    </div>
+  </section>
+
+  <section class="border-b border-line">
+    <div class="frame grid md:grid-cols-2">
+      <div class="pad pad-y flex flex-col items-start">
+        <Ticket size={56} stroke-width={1.25} aria-hidden="true" />
+        <h2 class="text-title mt-6">{t.ticketsTitle}</h2>
+        <p class="mt-4 text-lg">
+          {isOnSale ? t.ticketsOnSale : fill(t.ticketsOpen, { date: formatPlainDate(salesOpen, locale) })}
+        </p>
+        <p class="mt-3 text-soft">{t.ticketsText}</p>
+        <p class="mt-3 text-soft">
+          {fill(t.ticketsRules, { days: refundDays, date: formatPlainDate(transferUntil, locale) })}
+        </p>
+        <a href={site.links.tickets} class="button button-solid mt-8">{t.ticketsLink}</a>
+      </div>
+      <div class="pad pad-y border-t border-line md:border-t-0 md:border-l">
+        <h2 class="text-title">{t.placeTitle}</h2>
+        <p class="text-heading mt-6">{venue.name}</p>
+        <address class="mt-2 text-lg text-soft not-italic">
+          {venue.street}<br />
+          {venue.city}, {venue.regionCode}, {venue.postalCode}
+        </address>
+        <a href={mapUrl()} class="link mt-6 inline-block font-mono">{t.placeMap}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line">
+    <div class="frame">
+      <h2 class="pad text-title pt-16 pb-8">{t.dayTitle}</h2>
+      <ul class="grid sm:grid-cols-2 lg:grid-cols-4">
+        {
+          t.day.map(({ title, text }, index) => {
+            const Icon = dayIcons[index] ?? Presentation;
+            return (
+              <li class="-mt-px -ml-px border border-line p-6 pb-10">
+                <Icon size={40} stroke-width={1.5} aria-hidden="true" />
+                <h3 class="text-heading mt-6">{title}</h3>
+                <p class="mt-2 text-soft">{text}</p>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="border-b border-line">
+    <div class="frame">
+      <div class="pad pt-16 pb-8">
+        <h2 class="text-title">{t.organizersTitle}</h2>
+        <p class="mt-3 text-lg text-soft">{t.organizersText}</p>
+      </div>
+      <ul class="grid grid-cols-2 lg:grid-cols-4">
+        {
+          site.organizers.map(({ shortName, name, meetup }) => (
+            <li class="-mt-px -ml-px flex flex-col border border-line">
+              <Mosaic seed={shortName} columns={4} rows={2} density={0.5} class="w-full" />
+              <div class="flex grow flex-col items-start p-5">
+                <p class="text-heading font-mono">AWS SBG {shortName}</p>
+                <p class="mt-1 text-[0.9375rem] text-soft">{name}</p>
+                {meetup && (
+                  <a href={meetup} class="link mt-4 text-sm">
+                    {t.organizersMeetup}
+                  </a>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section style="--focus: #000">
+    <div class="frame grid border-0 text-black md:grid-cols-2">
+      {
+        isCallOpen && (
+          <div class="pad flex flex-col items-start bg-purple py-12">
+            <Mic size={72} stroke-width={1.25} aria-hidden="true" />
+            <h2 class="text-title mt-8 max-w-[18ch]">{t.speakTitle}</h2>
+            <p class="mt-4 mb-8">{fill(t.speakText, { date: formatDate(site.call.closes, locale) })}</p>
+            <a href={ROUTES.speak[locale]} class="button button-ink mt-auto">{t.speakLink}</a>
+          </div>
+        )
+      }
+      <div class:list={['pad flex flex-col items-start bg-blue py-12', !isCallOpen && 'md:col-span-2']}>
+        <Award size={72} stroke-width={1.25} aria-hidden="true" />
+        <h2 class="text-title mt-8 max-w-[18ch]">{t.sponsorTitle}</h2>
+        <p class="mt-4 mb-8">{t.sponsorText}</p>
+        <a href={ROUTES.sponsor[locale]} class="button button-ink mt-auto">{t.sponsorLink}</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="frame pad pad-y grid gap-8 lg:grid-cols-[1fr_2fr]">
+      <div>
+        <h2 class="text-title">{t.faqTitle}</h2>
+        <a href={ROUTES.faq[locale]} class="link mt-4 inline-block font-mono">{t.faqLink}</a>
+      </div>
+      <Faq locale={locale} onlyHome />
+    </div>
+  </section>
+
+  {locale === 'pt' && <HashLinkRedirect />}
+</Base>
+
+<style>
+  .weave :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+import { fill, useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { ROUTES } from '../i18n/routes.ts';
+import Base from '../layouts/Base.astro';
+import { EVENT_COLOR } from '../lib/catalog.ts';
+import { formatPlainDate, formatTime } from '../lib/format.ts';
+import { schedule } from '../lib/program.ts';
+import { site } from '../lib/site.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTexts(locale).schedule;
+const { start, end } = site.event;
+const intro = fill(t.intro, { start: formatTime(start, locale), end: formatTime(end, locale) });
+---
+
+<Base
+  locale={locale}
+  paths={ROUTES.schedule}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  crumbs={[{ name: t.title, path: ROUTES.schedule[locale] }]}
+>
+  <PageHeader title={t.title} intro={intro} seed="schedule" color={EVENT_COLOR} />
+  <div class="frame pad pad-y">
+    {
+      schedule.length === 0 ? (
+        <div class="max-w-[60ch]">
+          <p class="text-heading">{fill(t.pending, { date: formatPlainDate(site.call.results, locale) })}</p>
+          {site.call.closes > new Date() && (
+            <a href={ROUTES.speak[locale]} class="button button-line mt-8">
+              {t.pendingCall}
+            </a>
+          )}
+        </div>
+      ) : (
+        <ol class="border-b border-line">
+          {schedule.map((item) => (
+            <li class="grid gap-2 border-t border-line py-5 sm:grid-cols-[10rem_1fr]">
+              <p class="font-mono">{fill(t.time, { start: item.start, end: item.end })}</p>
+              <div>
+                <p class="text-sm text-soft uppercase">{t.kinds[item.kind]}</p>
+                <h2 class="text-heading mt-1">{item.title[locale]}</h2>
+                {item.speaker && (
+                  <p class="mt-1 text-soft">
+                    {item.speaker}
+                    {item.company && `, ${item.company}`}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      )
+    }
+  </div>
+</Base>

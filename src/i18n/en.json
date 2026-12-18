@@ -1,0 +1,215 @@
+{
+  "nav": {
+    "label": "Main navigation",
+    "open": "Menu",
+    "skip": "Skip to content",
+    "home": "Home page",
+    "schedule": "Schedule",
+    "speak": "Speak",
+    "sponsor": "Sponsor",
+    "materials": "Materials and QR codes",
+    "faq": "Questions",
+    "conduct": "Code of Conduct",
+    "tickets": "Tickets",
+    "switch": "Português"
+  },
+  "home": {
+    "metaTitle": "AWS Student Community Day Belém, February 13, 2027",
+    "metaDescription": "A full day of cloud computing talks at Faci Wyden in Belém, Brazil, organized by the AWS Student Builder Groups of UEPA, IFPA, UFPA and UNAMA.",
+    "definition": "AWS Student Community Day Belém is a day of cloud computing talks organized by the AWS Student Builder Groups of UEPA, IFPA, UFPA and UNAMA, with support from Amazon Web Services.",
+    "title": "A full day of cloud in Belém",
+    "lead": "Technical talks, a keynote and a career panel, organized by the AWS Student Builder Groups of UEPA, IFPA, UFPA and UNAMA. Open to students from any school and to professionals.",
+    "buy": "Get a ticket",
+    "speakCta": "Submit a talk",
+    "logoAlt": "Grid of 25 colored squares, the mark of AWS Student Builder Groups",
+    "factsTitle": "The event in numbers",
+    "facts": {
+      "dateLabel": "{weekday}, {date}",
+      "timeLabel": "from {start} to {end}",
+      "capacity": "seats in the auditorium",
+      "organizers": "groups organizing"
+    },
+    "ticketsTitle": "Tickets",
+    "ticketsOpen": "Sales open on {date} on Abicora, starting with an early bird batch.",
+    "ticketsOnSale": "Tickets are on sale on Abicora.",
+    "ticketsText": "There are full-price and solidarity tickets. Prices, batches and rules are on the Abicora page.",
+    "ticketsRules": "Refunds up to {days} days after purchase, and name changes until {date}.",
+    "ticketsLink": "See tickets on Abicora",
+    "dayTitle": "What the day looks like",
+    "day": [
+      {
+        "title": "Technical talks",
+        "text": "A single track of 40-minute talks with 10 minutes for questions, with demos and real cases."
+      },
+      {
+        "title": "Keynote and panel",
+        "text": "An opening keynote and a panel about careers and community."
+      },
+      {
+        "title": "Accessibility",
+        "text": "We are arranging Libras interpreters and captions. Need something? Write to the organizers."
+      },
+      {
+        "title": "Community",
+        "text": "Students, professionals and community leaders from the region in one place."
+      }
+    ],
+    "placeTitle": "Where",
+    "placeMap": "Open in maps",
+    "organizersTitle": "Organizers",
+    "organizersText": "Four AWS Student Builder Groups from Belém and nearby, with support from Amazon Web Services.",
+    "organizersMeetup": "Group on Meetup",
+    "sponsorTitle": "Your company at the event",
+    "sponsorText": "Support a day of cloud made by students and meet people starting out in the field.",
+    "sponsorLink": "How to sponsor",
+    "speakTitle": "Want to speak?",
+    "speakText": "The call for talks is open until {date}. First-time speakers are welcome.",
+    "speakLink": "How to submit",
+    "faqTitle": "Common questions",
+    "faqLink": "See all questions"
+  },
+  "schedule": {
+    "metaTitle": "Schedule of AWS Student Community Day Belém",
+    "metaDescription": "Times, talks and speakers of AWS Student Community Day Belém, on February 13, 2027, at Faci Wyden in Belém, Brazil.",
+    "title": "Schedule",
+    "intro": "A single track in the auditorium, from {start} to {end}.",
+    "pending": "The schedule comes out by {date}, when the review of the call for talks ends.",
+    "pendingCall": "See the call for talks",
+    "time": "{start} to {end}",
+    "kinds": {
+      "checkin": "Check-in",
+      "keynote": "Keynote",
+      "talk": "Talk",
+      "panel": "Panel",
+      "break": "Break",
+      "closing": "Closing"
+    }
+  },
+  "speak": {
+    "metaTitle": "Call for talks of AWS Student Community Day Belém",
+    "metaDescription": "Submit a technical cloud computing talk to AWS Student Community Day Belém. Format, topics, what we ask for and the deadlines of the call.",
+    "title": "Speak at the event",
+    "intro": "We are looking for technical cloud computing talks with demos and real cases. Students, professionals, teachers and AWS community members can submit, and first-time speakers are welcome.",
+    "submit": "Submit on Abicora",
+    "deadline": "Submissions until {date}, at 23:59 Belém time.",
+    "closed": "The call ended on {date}. The talks are on the schedule.",
+    "formatTitle": "Format",
+    "formatText": "40-minute talks with 10 minutes for questions, one proposal per person. Abicora asks for a bio and a photo.",
+    "topicsTitle": "Topics",
+    "topics": [
+      "Generative AI and machine learning",
+      "Security and DevSecOps",
+      "Serverless and architecture",
+      "DevOps, containers and infrastructure as code",
+      "Data and analytics",
+      "Career and community"
+    ],
+    "abstractTitle": "In the abstract, tell us",
+    "abstract": [
+      "Your main topic and whether the talk has a live demo",
+      "What the audience will be able to do after your talk",
+      "Your school or company and a link to LinkedIn or another profile",
+      "If you have spoken before, a link to a video, slides or event",
+      "If you need anything besides a projector, HDMI and a microphone, or any accessibility resource"
+    ],
+    "agreeTitle": "By submitting, you confirm that you",
+    "agree": [
+      "Are available on the day of the event, in Belém, and understand that the organizers do not cover travel or lodging",
+      "Agree with the AWS Code of Conduct",
+      "Allow the use of your image in photos and videos of the event and the publication of your slides",
+      "Allow the use of your data to review the proposal and talk about the event, without sharing it outside the organizers"
+    ],
+    "codeOfConduct": "Read the AWS Code of Conduct",
+    "reviewTitle": "How we review",
+    "review": "Every proposal is read by more than one person, who looks at technical content, clarity of the title and abstract, relevance to the region and the balance of the schedule.",
+    "datesTitle": "Deadlines",
+    "dates": [
+      {
+        "title": "{date}",
+        "text": "Submissions close at 23:59."
+      },
+      {
+        "title": "{date}",
+        "text": "Answer to everyone who submitted a proposal."
+      },
+      {
+        "title": "{date}",
+        "text": "Accepted speakers confirm and send their CPF, as the call for talks asks."
+      },
+      {
+        "title": "{date}",
+        "text": "Slides delivered and a 30-minute alignment call with the organizers."
+      }
+    ]
+  },
+  "sponsor": {
+    "metaTitle": "Sponsor AWS Student Community Day Belém",
+    "metaDescription": "How to support AWS Student Community Day Belém, a meeting of cloud computing students and professionals at Faci Wyden on February 13, 2027.",
+    "title": "Sponsor",
+    "intro": "A day with cloud students and professionals from four schools in Belém and nearby. Sponsorship helps cover the costs of the event.",
+    "contactTitle": "Talk to the organizers",
+    "contactText": "Write to {email} and we will send the guide with the packages and what each one includes.",
+    "contactLink": "Ask for the sponsorship guide",
+    "sponsorsTitle": "Supporters",
+    "none": "Sponsors appear here as soon as they are confirmed.",
+    "tiers": {
+      "ouro": "Gold",
+      "prata": "Silver",
+      "apoio": "Support"
+    }
+  },
+  "materials": {
+    "metaTitle": "Materials and QR codes of AWS Student Community Day Belém",
+    "metaDescription": "Links and QR codes to open on the screen and on your phone during the event: tickets, the official AWS survey, Builder Center, Meetup and Code of Conduct.",
+    "title": "Materials and QR codes",
+    "intro": "Point your phone camera or tap the name. This page is also shown on the screen during the event.",
+    "qrAlt": "QR code for {name}",
+    "items": {
+      "tickets": {
+        "name": "Tickets",
+        "text": "Purchase, batches and name changes on Abicora."
+      },
+      "call": {
+        "name": "Call for talks",
+        "text": "Submit your proposal on Abicora."
+      },
+      "meetup": {
+        "name": "Event on Meetup",
+        "text": "Event page on the Meetup of AWS SBG UEPA."
+      },
+      "builderCenter": {
+        "name": "AWS Builder Center",
+        "text": "Create your free account in the official AWS community. We help at check-in."
+      },
+      "survey": {
+        "name": "AWS survey",
+        "text": "Official Student Community Day survey. Answer it at the end of the day, it takes a few minutes."
+      },
+      "awsCodeOfConduct": {
+        "name": "AWS Code of Conduct",
+        "text": "It applies to attendees, speakers, sponsors and organizers."
+      }
+    }
+  },
+  "faq": {
+    "metaTitle": "Questions about AWS Student Community Day Belém",
+    "metaDescription": "Who can attend, tickets, refunds, accessibility and how to speak at or sponsor AWS Student Community Day Belém.",
+    "title": "Questions",
+    "intro": "Did not find the answer? Write to {email}."
+  },
+  "footer": {
+    "pages": "Pages",
+    "event": "Event",
+    "contact": "Contact",
+    "disclaimer": "An event organized by students of the AWS Student Builder Groups of UEPA, IFPA, UFPA and UNAMA, with support from Amazon Web Services. This site does not represent Amazon Web Services or the schools.",
+    "license": "Code under the MIT license and texts under CC BY 4.0. Logos and photos are not included.",
+    "trademark": "AWS and the AWS logo are trademarks of Amazon.com, Inc. or its affiliates."
+  },
+  "prose": {
+    "updated": "Updated on {date}"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The address may have changed. These work:"
+  }
+}

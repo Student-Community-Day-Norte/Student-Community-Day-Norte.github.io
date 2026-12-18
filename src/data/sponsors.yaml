@@ -1,0 +1,8 @@
+# Patrocinadores confirmados. Cada item: name, url, tier (ouro, prata ou apoio)
+# e logo, com o caminho de um arquivo em src/assets/sponsors/.
+#
+# - name: Empresa
+#   url: https://empresa.com.br
+#   tier: ouro
+#   logo: empresa.svg
+items: []

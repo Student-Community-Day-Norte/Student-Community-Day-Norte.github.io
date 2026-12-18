@@ -1,0 +1,48 @@
+---
+import { renderSVG } from 'uqr';
+import PageHeader from '../components/PageHeader.astro';
+import { fill, useTexts } from '../i18n/index.ts';
+import type { Locale } from '../i18n/locales.ts';
+import { ROUTES } from '../i18n/routes.ts';
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTexts(locale).materials;
+const isCallOpen = site.call.closes > new Date();
+const keys = (Object.keys(t.items) as (keyof typeof t.items)[]).filter(
+  (key) => key !== 'call' || isCallOpen,
+);
+---
+
+<Base
+  locale={locale}
+  paths={ROUTES.materials}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  crumbs={[{ name: t.title, path: ROUTES.materials[locale] }]}
+>
+  <PageHeader title={t.title} intro={t.intro} seed="materials" color="green" />
+  <ul class="frame grid sm:grid-cols-2 xl:grid-cols-3">
+    {
+      keys.map((key) => (
+        <li class="-mt-px -ml-px border border-line p-6">
+          <a href={site.links[key]} class="group block">
+            <div
+              role="img"
+              aria-label={fill(t.qrAlt, { name: t.items[key].name })}
+              class="bg-white p-4 [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
+              set:html={renderSVG(site.links[key], { border: 0, ecc: 'M' })}
+            />
+            <h2 class="text-heading mt-5 group-hover:underline">{t.items[key].name}</h2>
+          </a>
+          <p class="mt-2 text-soft">{t.items[key].text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

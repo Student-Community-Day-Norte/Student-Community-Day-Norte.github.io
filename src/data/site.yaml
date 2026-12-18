@@ -1,0 +1,59 @@
+# Fatos usados no site inteiro. Confira na fonte (Abicora, Meetup, AWS) antes de mudar.
+# Troque o url pelo endereço da organização no GitHub Pages: https://<org>.github.io
+url: https://scd-belem.github.io
+name: AWS Student Community Day Belém
+shortName: SCD Belém
+timeZone: America/Belem
+email: awsstudentcommunitydaynorte@gmail.com
+
+event:
+  start: 2027-02-13T08:00:00-03:00
+  end: 2027-02-13T18:00:00-03:00
+  capacity: 250
+  venue:
+    name: Faci Wyden
+    room: auditório
+    street: Travessa dos Tupinambás, 461, Batista Campos
+    city: Belém
+    region: Pará
+    regionCode: PA
+    postalCode: 66025-610
+    countryCode: BR
+
+# Datas conferidas na Abicora em 2026-12-18.
+tickets:
+  salesOpen: 2026-12-28
+  transferUntil: 2027-01-15
+  refundDays: 7
+call:
+  opens: 2026-12-18
+  closes: 2027-01-18T23:59:00-03:00
+  results: 2027-01-25
+  confirm: 2027-02-03
+  slides: 2027-02-08
+
+organizers:
+  - shortName: UEPA
+    name: Universidade do Estado do Pará
+    meetup: https://www.meetup.com/aws-sbg-state-university-of-para-ananindeua-campus-xxii/
+  - shortName: IFPA
+    name: Instituto Federal do Pará
+  - shortName: UFPA
+    name: Universidade Federal do Pará
+  - shortName: UNAMA
+    name: Universidade da Amazônia
+
+# Chave pública que prova ao IndexNow que o endereço é nosso. Gere outra com: openssl rand -hex 16
+indexNowKey: f25c5825324cedd3ec03f5cdb350fec8
+googleSiteVerification: ""
+
+# Links que viram QR code na página de materiais. A ordem aqui é a ordem na página.
+links:
+  tickets: https://abicora.com/aws-student-community-day-belem
+  call: https://abicora.com/aws-student-community-day-belem/cfp
+  meetup: https://www.meetup.com/aws-sbg-state-university-of-para-ananindeua-campus-xxii/events/317349800/
+  # Troque pelo link do QR code da placa oficial do Builder Center (Box > Student Community Days).
+  builderCenter: https://builder.aws.com
+  # Pesquisa oficial dos Student Community Days, do Playbook 2026 da AWS.
+  survey: https://s12d.com/aws-scd26
+  awsCodeOfConduct: https://aws.amazon.com/codeofconduct/

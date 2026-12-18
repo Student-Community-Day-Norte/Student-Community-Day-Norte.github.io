@@ -1,0 +1,11 @@
+# Grade do dia. Fica vazia até o resultado da chamada (25/01).
+# Cada item: start e end em HH:MM, kind (checkin, keynote, talk, panel, break, closing),
+# title e, se tiver, speaker e company. Textos em pt e en.
+#
+# - start: "09:00"
+#   end: "09:50"
+#   kind: talk
+#   title: { pt: Título da palestra, en: Talk title }
+#   speaker: Nome da pessoa
+#   company: Empresa ou instituição
+items: []
