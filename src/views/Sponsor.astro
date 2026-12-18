@@ -29,7 +29,7 @@ const subject = encodeURIComponent(site.name);
   <div class="frame pad pad-y grid gap-14">
     <section class="max-w-[68ch]">
       <h2 class="text-title">{t.contactTitle}</h2>
-      <p class="mt-4 text-lg text-soft">{fill(t.contactText, { email: site.email })}</p>
+      <p class="mt-4 text-lg text-soft wrap-anywhere">{fill(t.contactText, { email: site.email })}</p>
       <a href={`mailto:${site.email}?subject=${subject}`} class="button button-solid mt-8">{t.contactLink}</a>
     </section>
 

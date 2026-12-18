@@ -26,7 +26,7 @@ const entries = (await getCollection('faq', ({ data }) => data.onHome || !onlyHo
             class="relative mt-2 size-4 shrink-0 before:absolute before:inset-x-0 before:top-1/2 before:h-0.5 before:-translate-y-1/2 before:bg-white after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:bg-white group-open:after:hidden"
           />
         </summary>
-        <p class="max-w-[68ch] pb-6 text-soft">{data.answer[locale]}</p>
+        <p class="max-w-[68ch] pb-6 text-soft wrap-anywhere">{data.answer[locale]}</p>
       </details>
     ))
   }
