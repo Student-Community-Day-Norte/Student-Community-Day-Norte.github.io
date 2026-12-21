@@ -1,6 +1,6 @@
 # Fatos usados no site inteiro. Confira na fonte (Abicora, Meetup, AWS) antes de mudar.
 # Troque o url pelo endereço da organização no GitHub Pages: https://<org>.github.io
-url: https://scd-belem.github.io
+url: https://student-community-day-norte.github.io
 name: AWS Student Community Day Belém
 shortName: SCD Belém
 timeZone: America/Belem
